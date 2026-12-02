@@ -83,18 +83,35 @@ h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:800}
 .card .em{font-size:2rem}.card h3{font-size:1.35rem}.card p{margin:0;color:var(--mute);font-size:.97rem}
 .card.hide{display:none}
 .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.stack small{background:var(--glow);color:var(--acc);padding:3px 10px;border-radius:99px;font-weight:700;font-size:.78rem}
-dialog{border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);max-width:480px;width:calc(100% - 32px);padding:30px}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);max-height:90vh;max-width:660px;width:calc(100% - 32px);padding:30px}
 dialog::backdrop{background:rgba(10,10,30,.6);backdrop-filter:blur(4px)}
 dialog h3{font-size:1.6rem;margin:6px 0 10px}
 .card .top{display:flex;justify-content:space-between;align-items:center}
 .b{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:99px}.b.soon{background:var(--ink);color:var(--bg)}.b.live{background:var(--glow);color:var(--acc)}
 dialog .b{display:inline-block;margin-bottom:8px}
+.flow{margin:18px 0 6px;padding:18px;border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
+.flow>h4{margin:0 0 12px;font:700 .95rem "Bricolage Grotesque"}
+.tier{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.tier .tl2{font-size:.78rem;color:var(--mute);font-weight:700;line-height:1.25}
+.nodes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fn{background:var(--surface);border:1.5px solid var(--acc);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:500;text-align:center}
+.fn.ok{border-color:var(--acc2);border-style:dashed}
+.arr{position:relative;height:22px;margin-left:calc(50% + 54px);width:2px;background:var(--acc);transform:translateX(-1px)}
+.arr::after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid var(--acc);border-bottom:0}
+@media(max-width:520px){.tier{grid-template-columns:1fr}.arr{margin-left:50%}}
+.how{padding-left:20px;margin:10px 0 16px;color:var(--mute);font-size:.96rem}.how li{margin-bottom:4px}
+.snap .stat strong{font-size:1.3rem;line-height:1.2}.snap .wide{grid-column:1/-1}.snap .stack{margin-top:10px}
+.wb{padding-left:20px;margin:18px 0 0;max-width:56ch}.wb li{margin-bottom:8px}
+.dh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}.dh .m{color:var(--acc2);font-weight:700}
+.detail p{margin:8px 0;color:var(--mute)}.detail ul{padding-left:20px;margin:12px 0}.detail li{margin-bottom:6px}
+.mets{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.met{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.met b{display:block;font:800 1.6rem "Bricolage Grotesque";color:var(--acc)}.met span{font-size:.85rem;color:var(--mute)}
 /* timeline */
 .tl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .node{flex:1 1 150px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;transition:.2s;border-top:4px solid var(--line)}
 .node small{color:var(--mute);display:block}.node b{font-family:"Bricolage Grotesque"}
 .node[aria-selected=true]{border-top-color:var(--acc2);transform:translateY(-4px)}
-.detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;min-height:110px}
+.detail{\1}
 .exp{margin-top:44px;border-left:3px solid var(--acc);padding-left:26px}
 .exp h3{font-size:1.5rem}.exp .m{color:var(--acc2);font-weight:700;margin:4px 0 14px}
 .exp li{margin-bottom:10px}
@@ -125,7 +142,7 @@ canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:
 <h1>Heer Shah</h1>
 <div class="role" aria-live="off"><span id="typed"></span><span class="caret"></span></div>
 <p class="sub">IT undergraduate at NMIMS, Mumbai. I build interactive web systems, dashboards, and automation tools that solve real problems.</p>
-<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="https://heerlalala.github.io/Portfolio-Web-Application/CV-HEERSHAH.pdf">Download resume</a></div>
+<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="https://heerlalala.github.io/Portfolio-Web-Application/cv-heer.pdf">Download resume</a></div>
 </div>
 <div>
 <div class="term" role="group" aria-label="Interactive terminal">
@@ -139,13 +156,18 @@ canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:
 
 <section id="about"><div class="wrap about">
 <div class="rv"><h2>About me</h2>
-<p class="lead">I'm pursuing an integrated B.Tech in IT. I like taking a messy workflow and turning it into a clean, working system, from the database to the interface.</p>
-<p style="color:var(--mute);max-width:56ch">My focus areas are full-stack web development, data-driven dashboards, and automation and system design. I've shipped a live NGO website, trip and event platforms, and designed enterprise network topologies. I'm also certified in Entrepreneurial Thinking (IUCEE).</p></div>
-<div class="stats rv">
-<div class="stat"><strong data-n="10">0</strong><span>CGPA in SSC, Presidency High School</span></div>
-<div class="stat"><strong data-n="90" data-s="%">0</strong><span>Less time to update NGO content</span></div>
-<div class="stat"><strong data-n="3" data-s=" hrs">0</strong><span>Saved weekly by automation scripts</span></div>
-<div class="stat"><strong data-n="6">0</strong><span>Public repositories on GitHub</span></div>
+<p class="lead">I'm an integrated B.Tech IT student at NMIMS who learns by building. Every topic I study ends up in a project I can show, from SQL schemas to campus network designs.</p>
+<p style="color:var(--mute);max-width:56ch">My coursework covers data structures, databases, operating systems, computer networks, and OOP, and I use my free time to turn that theory into working software. I care about how things work end to end, and I'm curious about why a system behaves the way it does, not only how to make it run.</p>
+<ul class="wb"><li><b>Learns by building.</b> I pick up new tools by shipping something with them.</li>
+<li><b>Sees the full stack.</b> Interfaces, APIs, databases, and the network underneath.</li>
+<li><b>Works to deadlines.</b> I'm used to scoping small and finishing.</li>
+<li><b>Automates the boring parts.</b> If I do it twice, I script it.</li></ul></div>
+<div class="stats snap rv">
+<div class="stat"><strong>B.Tech IT (Integrated)</strong><span>NMIMS, Mukesh Patel School of Technology Management and Engineering</span></div>
+<div class="stat"><strong>10 CGPA</strong><span>SSC, Presidency High School</span></div>
+<div class="stat wide"><span>Core coursework</span><div class="stack"><small>Data Structures &amp; Algorithms</small><small>DBMS</small><small>Operating Systems</small><small>Computer Networks</small><small>OOP</small></div></div>
+<div class="stat"><strong>IUCEE</strong><span>Entrepreneurial Thinking certification</span></div>
+<div class="stat"><strong>Open to work</strong><span>Internships and entry-level full-stack roles</span></div>
 </div></div></section>
 
 <section id="skills"><div class="wrap">
@@ -157,14 +179,14 @@ canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:
 
 <section id="projects"><div class="wrap">
 <h2 class="rv">Projects</h2>
-<p class="lead rv">Select a card for details.</p>
+<p class="lead rv">Select a card for the full outline. Web projects link to live pages, and the network projects include a topology flowchart.</p>
 <div class="chips" id="pf" role="group" aria-label="Project filters"></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="journey"><div class="wrap">
 <h2 class="rv">Journey &amp; experience</h2>
-<p class="lead rv">Select a stage to see what I focused on.</p>
+<p class="lead rv">Select a stage to see what I learned and built there.</p>
 <div class="tl" id="tl" role="tablist"></div>
 <div class="detail" id="detail" role="tabpanel"></div>
 <div class="exp rv">
@@ -184,7 +206,7 @@ canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:
 <button id="mail"><b>📧 Email</b><span>heersha10@gmail.com (click to copy)</span></button>
 <a href="https://www.linkedin.com/in/heer-shah123/" target="_blank" rel="noopener"><b>🔗 LinkedIn</b><span>View profile</span></a>
 <a href="https://github.com/heerlalala" target="_blank" rel="noopener"><b>🐙 GitHub</b><span>View profile</span></a>
-<a href="https://heerlalala.github.io/Portfolio-Web-Application//CV-HEERSHAH.pdf" target="_blank" rel="noopener"><b>📄 Resume</b><span>Download PDF</span></a>
+<a href="https://heerlalala.github.io/Portfolio-Web-Application/cv-heer.pdf" target="_blank" rel="noopener"><b>📄 Resume</b><span>Download PDF</span></a>
 </div></div></section>
 
 <section id="play"><div class="wrap" style="text-align:center"><h2 class="rv">Take a break</h2><p class="lead" style="margin-inline:auto">Flappy Bird, built into the page. Press Space, click, or tap to flap.</p><div>Score <b id="sc">0</b> · Best <b id="best">0</b></div><canvas id="cv" width="400" height="500" aria-label="Flappy Bird game"></canvas><div class="btns" style="justify-content:center"><button class="btn p" id="gstart">Play</button><button class="btn" id="gpause" disabled>Pause</button></div></div></section>
@@ -219,18 +241,18 @@ const SK={
 'Systems & Networks':{bars:[['Bash / Git / Linux',80]],tags:['Linux','Bash scripting','C','C++','Data Structures','Cisco Packet Tracer','DHCP','SSH']},
 'Tools & Design':{bars:[['Git & GitHub',85],['Figma / Adobe XD',75]],tags:['Git & GitHub','Postman','XAMPP','Figma','Adobe XD','AutoCAD']}};
 const PR=[
-{e:'🎟',n:'Occasio',t:'Web',d:'Event management website with an automated pipeline that emails personalised HTML tickets after payment is confirmed.',s:['HTML','CSS','Node.js','AngularJS'],live:'https://heerlalala.github.io/occasio/',gh:'https://github.com/heerlalala/occasio'},
-{e:'✈️',n:'Trip Planner',t:'Web',d:'Responsive travel planner to organise trips, explore destinations, and manage itineraries.',s:['HTML','CSS','JavaScript'],live:'https://heerlalala.github.io/trip-planner/',gh:'https://github.com/heerlalala/trip-planner'},
-{e:'📁',n:'Portfolio App',t:'Web',d:'This interactive portfolio: terminal, filters, and a built-in game.',s:['HTML','CSS','JavaScript'],live:'https://heerlalala.github.io/Portfolio-Web-Application/',gh:'https://github.com/heerlalala/Portfolio-Web-Application'},
-{e:'✨',n:'Aura',t:'Web',d:'A new JavaScript project in the works. Details coming soon.',s:['JavaScript'],soon:1,gh:'https://github.com/heerlalala/Aura'},
-{e:'🏫',n:'School Management Network',t:'Networks',d:'Campus network across 2 to 3 buildings using DHCP, SSH, and ICMP.',s:['Cisco Packet Tracer','DHCP','SSH'],gh:'https://github.com/heerlalala/campus-network'},
-{e:'🏨',n:'Hotel Management Network',t:'Networks',d:'Multi-building hotel network with shared static-IP Wi-Fi and ICMP tracing between all systems.',s:['Cisco Packet Tracer','ICMP'],gh:'https://github.com/heerlalala/hotel-management-network'}];
+{e:'🎟',n:'Occasio',t:'Web',d:'Event management website with automated ticket emails.',x:'Event management website built with HTML, CSS, AngularJS, and Node.js. After a payment is confirmed, a REST endpoint (/sendTicketEmail) validates the data and sends a personalised HTML ticket by email, with error-handled logging so failed sends can be traced. The live page is the front end.',s:['HTML','CSS','Node.js','AngularJS'],live:'https://heerlalala.github.io/ocassio-frontend/',gh:'https://github.com/heerlalala/occasio'},
+{e:'✈️',n:'Trip Planner',t:'Web',d:'Responsive travel planner for itineraries and destinations.',x:'A responsive travel planning website that helps users organise trips, explore destinations, and manage itineraries. Built with plain HTML, CSS, and JavaScript around an interactive, easy-to-use interface.',s:['HTML','CSS','JavaScript'],live:'https://heerlalala.github.io/trip-planner/',gh:'https://github.com/heerlalala/trip-planner'},
+{e:'📁',n:'Portfolio App',t:'Web',d:'This interactive portfolio: terminal, filters, and a built-in game.',x:'The site you are on. It has a working terminal, filterable projects with live links, an interactive journey timeline, light and dark themes, and a Flappy Bird game, all in plain HTML, CSS, and JavaScript with no frameworks.',s:['HTML','CSS','JavaScript'],live:'https://heerlalala.github.io/Portfolio-Web-Application/',gh:'https://github.com/heerlalala/Portfolio-Web-Application'},
+{e:'✨',n:'Aura',t:'Web',d:'A new JavaScript project in the works.',x:'A new JavaScript project that is currently in the works. Details and a live demo are coming soon.',s:['JavaScript'],soon:1,gh:'https://github.com/heerlalala/Aura'},
+{e:'🏫',n:'Campus Network',t:'Networks',d:'Multi-building campus network using DHCP, SSH, and ICMP.',x:'A campus network connecting 2 to 3 buildings, designed and simulated in Cisco Packet Tracer. DHCP hands out addresses automatically, SSH gives secure remote access to the network devices, and ICMP pings confirm that every building can reach the others.',s:['Cisco Packet Tracer','DHCP','SSH','ICMP'],gh:'https://github.com/heerlalala/campus-network',flow:[['Gateway',['Router']],['Core layer',['Core switch','DHCP server']],['Buildings (2 to 3)',['Building A switch','Building B switch','Building C switch']],['End devices',['Lab PCs','Admin PCs','Faculty devices']],['Management and testing',['SSH remote admin','ICMP reachability checks'],1]],how:['DHCP assigns each device an IP address on connection.','SSH is used to log in and configure switches securely.','ICMP ping tests confirm end-to-end connectivity across buildings.']},
+{e:'🏨',n:'Hotel Management Network',t:'Networks',d:'Multi-building hotel network with shared static-IP Wi-Fi.',x:'A hotel network spanning 2 to 3 buildings, built in Cisco Packet Tracer. All buildings share one static-IP Wi-Fi system, and ICMP packet tracing verifies that every system can communicate with every other.',s:['Cisco Packet Tracer','Static IP','ICMP'],gh:'https://github.com/heerlalala/hotel-management-network',flow:[['Internet edge',['ISP / Internet','Core router']],['Core layer',['Core switch']],['Buildings (2 to 3)',['Building A switch','Building B switch','Building C switch']],['Access layer',['Wi-Fi APs (static IP)','Guest devices','Front desk and staff PCs']],['Verification',['ICMP trace between all systems'],1]],how:['One static-IP Wi-Fi scheme is shared across all buildings.','Each building switch uplinks to the core so traffic has one clear path.','ICMP tracing proves reachability from any system to any other.']}];
 const TL=[
-['Foundations','Early years','Learned programming basics, logic, and how computers and the web work.'],
-['Web dev','Self-taught','Built first sites with HTML, CSS, and JavaScript, then added PHP and databases.'],
-['NMIMS','Present','Integrated B.Tech in IT: systems, networks, data structures, and full-stack projects.'],
-['Internship','Summer 2025','Shipped an NGO website at United Way Mumbai with a Google Sheets CMS and automation scripts.'],
-['Systems','Ongoing','Designing dashboards, enterprise network topologies, and automation workflows.']];
+{n:'Foundations',p:'School years',h:'Where the curiosity started',t:'I finished SSC at Presidency High School with a 10 CGPA, and found that I liked problems with a clear logic to untangle. That pulled me toward computers.',b:['Built strong habits in maths and structured problem solving','Chose Information Technology as my direction'],g:['Logic','Problem solving']},
+{n:'Web dev',p:'Self-taught',h:'Learning the web by building it',t:'I taught myself to build for the browser, then reached down into servers and databases so I could make things that actually store and send data.',b:['HTML5, CSS3, and modern JavaScript (ES6+), plus Tailwind CSS','AngularJS on the front end, Node.js and PHP on the back end','Built Trip Planner and the Occasio event platform'],g:['HTML','CSS','JavaScript','Node.js','PHP','MySQL']},
+{n:'NMIMS',p:'Present',h:'B.Tech IT (Integrated) at MPSTME',t:'University gave me the theory under the things I already built: how data is organised, how operating systems schedule work, and how networks carry traffic.',b:['Data Structures and Algorithms, DBMS, Operating Systems','Computer Networks and Object Oriented Programming','Applied it in Cisco Packet Tracer with the campus and hotel networks'],g:['DSA','DBMS','OS','Networks','OOP']},
+{n:'Internship',p:'June to July 2025',h:'Web Developer Intern at United Way Mumbai',t:'My first real client: an NGO that needed a website non-technical staff could keep updated themselves.',m:[['90%','less time to update content'],['< 5 min','per update, down from 30 to 60'],['3 hrs','saved weekly by scripts']],b:['Built a responsive site with HTML, CSS, and JavaScript','Used Google Sheets as a live CMS through an API','Automated repetitive data entry with Python and Bash'],g:['Google Sheets API','Python','Bash']},
+{n:'Systems',p:'Ongoing',h:'Thinking in systems, not just pages',t:'I now try to design the whole system: the data, the interface, the automation around it, and the network underneath. I earned the IUCEE Entrepreneurial Thinking certification and I am working on Aura.',b:['Linux, Bash scripting, and Git in my daily workflow','Dashboards and automation that save real time','Looking for internships where I can ship with a team'],g:['Linux','Git','Automation','Aura']}];
 /* skills */
 let cur='Frontend';
 function skills(){$('#chips').innerHTML=Object.keys(SK).map(k=>`<button class="chip" aria-pressed="${k===cur}" data-k="${k}">${k}</button>`).join('');
@@ -244,12 +266,13 @@ let pf='All';
 function projects(){$('#pf').innerHTML=['All','Web','Networks'].map(k=>`<button class="chip" aria-pressed="${k===pf}" data-k="${k}">${k}</button>`).join('');
 $('#grid').innerHTML=PR.map((p,i)=>`<button class="card ${pf==='All'||p.t===pf?'':'hide'}" data-i="${i}"><div class="top"><span class="em">${p.e}</span>${badge(p)}</div><h3>${p.n}</h3><p>${p.d}</p><div class="stack">${p.s.map(x=>`<small>${x}</small>`).join('')}</div></button>`).join('')}
 $('#pf').onclick=e=>{if(e.target.dataset.k){pf=e.target.dataset.k;projects()}};
+const flow=f=>`<div class="flow"><h4>How the network fits together</h4>${f.map((t,i)=>(i?'<div class="arr" aria-hidden="true"></div>':'')+`<div class="tier"><div class="tl2">${t[0]}</div><div class="nodes">${t[1].map(x=>`<span class="fn ${t[2]?'ok':''}">${x}</span>`).join('')}</div></div>`).join('')}<p style="margin:12px 0 0;font-size:.8rem;color:var(--mute)">Simplified overview of the topology.</p></div>`;
 $('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const p=PR[c.dataset.i];
-$('#pdc').innerHTML=`<div style="font-size:2.4rem">${p.e}</div><h3>${p.n}</h3>${badge(p)}<p style="color:var(--mute)">${p.d}</p><div class="stack">${p.s.map(x=>`<small>${x}</small>`).join('')}</div><div class="btns">${p.live?`<a class="btn p" href="${p.live}" target="_blank" rel="noopener">View live</a>`:''}<a class="btn" href="${p.gh}" target="_blank" rel="noopener">GitHub</a></div>`;$('#pd').showModal()};
+$('#pdc').innerHTML=`<div style="font-size:2.4rem">${p.e}</div><h3>${p.n}</h3>${badge(p)}<p style="color:var(--mute)">${p.x}</p>${p.flow?flow(p.flow)+`<ul class="how">${p.how.map(h=>`<li>${h}</li>`).join('')}</ul>`:''}<div class="stack">${p.s.map(x=>`<small>${x}</small>`).join('')}</div><div class="btns">${p.live?`<a class="btn p" href="${p.live}" target="_blank" rel="noopener">View live</a>`:''}<a class="btn" href="${p.gh}" target="_blank" rel="noopener">GitHub</a></div>`;$('#pd').showModal()};
 $('#pclose').onclick=()=>$('#pd').close();projects();
 /* timeline */
-function tl(i){$('#tl').innerHTML=TL.map((t,j)=>`<button class="node" role="tab" aria-selected="${i===j}" data-i="${j}"><small>${t[1]}</small><b>${t[0]}</b></button>`).join('');
-$('#detail').innerHTML=`<h3 style="font-size:1.4rem;margin-bottom:6px">${TL[i][0]}</h3><p style="margin:0;color:var(--mute)">${TL[i][2]}</p>`}
+function tl(i){const t=TL[i];$('#tl').innerHTML=TL.map((x,j)=>`<button class="node" role="tab" aria-selected="${i===j}" data-i="${j}"><small>${x.p}</small><b>${x.n}</b></button>`).join('');
+$('#detail').innerHTML=`<div class="dh"><h3 style="font-size:1.45rem">${t.h}</h3><span class="m">${t.p}</span></div><p>${t.t}</p>${t.m?`<div class="mets">${t.m.map(m=>`<div class="met"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`:''}<ul>${t.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="stack">${t.g.map(x=>`<small>${x}</small>`).join('')}</div>`}
 $('#tl').onclick=e=>{const n=e.target.closest('.node');if(n)tl(+n.dataset.i)};tl(2);
 /* reveal + counters + scrollspy */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
