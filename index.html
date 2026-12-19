@@ -111,7 +111,7 @@ dialog .b{display:inline-block;margin-bottom:8px}
 .node{flex:1 1 150px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;transition:.2s;border-top:4px solid var(--line)}
 .node small{color:var(--mute);display:block}.node b{font-family:"Bricolage Grotesque"}
 .node[aria-selected=true]{border-top-color:var(--acc2);transform:translateY(-4px)}
-.detail{\1}
+.detail{}
 .exp{margin-top:44px;border-left:3px solid var(--acc);padding-left:26px}
 .exp h3{font-size:1.5rem}.exp .m{color:var(--acc2);font-weight:700;margin:4px 0 14px}
 .exp li{margin-bottom:10px}
@@ -126,6 +126,11 @@ footer button{background:none;border:0;color:var(--acc);font:inherit;font-weight
 .toast.on{transform:translate(-50%,0)}
 canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:block;margin:12px auto;touch-action:manipulation}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+/* GSAP + Lenis glow-up */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.gsap-on .rv{transition:none}
+.card,.stat,.contact a,.contact button{will-change:transform}
+.hero h1 .word{display:inline-block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -187,7 +192,7 @@ canvas{width:100%;max-width:400px;border-radius:14px;background:#cfe9ff;display:
 <section id="journey"><div class="wrap">
 <h2 class="rv">Journey &amp; experience</h2>
 <p class="lead rv">Select a stage to see what I learned and built there.</p>
-<div class="tl" id="tl" role="tablist"></div>sss
+<div class="tl" id="tl" role="tablist"></div>
 <div class="detail" id="detail" role="tabpanel"></div>
 <div class="exp rv">
 <h3>Web Developer Intern, United Way Mumbai</h3>
@@ -318,6 +323,96 @@ $('#gpause').onclick=()=>{if(!run)return;paused=!paused;$('#gpause').textContent
 
 cv.addEventListener('pointerdown',flap);
 addEventListener('keydown',e=>{if(e.code==='Space'&&run&&document.activeElement.tagName!=='INPUT'){e.preventDefault();flap()}});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+/* Glow-up: GSAP animations + Lenis smooth scrolling.
+   Everything is guarded: if a CDN fails or the visitor prefers
+   reduced motion, the page works exactly as before. */
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !window.gsap) return;
+  document.documentElement.classList.add('gsap-on');
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis smooth scroll, synced with ScrollTrigger */
+  var lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -76 });
+        history.pushState(null, '', a.getAttribute('href'));
+      });
+    });
+  }
+
+  /* Hero entrance */
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('nav', { y: -24, opacity: 0, duration: .6 })
+    .from('.hello', { y: 24, opacity: 0, duration: .55 }, '-=.25')
+    .from('.hero h1', { y: 56, opacity: 0, duration: .85 }, '-=.35')
+    .from('.role, .hero p.sub', { y: 28, opacity: 0, duration: .65, stagger: .12 }, '-=.5')
+    .from('.hero .btns .btn', { y: 22, opacity: 0, duration: .5, stagger: .09 }, '-=.4')
+    .from('.term', { y: 44, opacity: 0, rotate: 1.2, duration: .8 }, '-=.65')
+    .from('.hint', { opacity: 0, duration: .5 }, '-=.4');
+
+  /* Gentle float on the terminal card */
+  gsap.to('.term', { y: -8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
+
+  if (!window.ScrollTrigger) return;
+
+  /* Section headings + leads rise in */
+  gsap.utils.toArray('section h2, section .lead').forEach(function(el){
+    gsap.from(el, { y: 36, opacity: 0, duration: .75, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  /* Cards, stats and contact tiles stagger in as grids arrive */
+  ['.stats .stat', '#grid .card', '.contact > *', '.tl .node'].forEach(function(sel){
+    var items = gsap.utils.toArray(sel);
+    if (!items.length) return;
+    gsap.from(items, { y: 42, opacity: 0, duration: .7, ease: 'power3.out', stagger: .08,
+      scrollTrigger: { trigger: items[0].parentElement, start: 'top 85%' } });
+  });
+
+  /* Skill bars sweep with GSAP when the skills section arrives */
+  ScrollTrigger.create({
+    trigger: '#skills', start: 'top 75%', once: true,
+    onEnter: function(){
+      document.querySelectorAll('.fill').forEach(function(f){
+        gsap.fromTo(f, { width: 0 }, { width: f.dataset.w + '%', duration: 1.1, ease: 'power3.out' });
+      });
+    }
+  });
+
+  /* Subtle parallax: hero content drifts slower than the page */
+  gsap.to('.hero .wrap', { y: 60, opacity: .35, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* Magnetic-feel tilt on project cards (fine pointers only) */
+  if (matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('#grid .card').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - .5) * -6;
+        var ry = ((e.clientX - r.left) / r.width - .5) * 6;
+        gsap.to(card, { rotateX: rx, rotateY: ry, y: -6, duration: .35, ease: 'power2.out', transformPerspective: 700 });
+      });
+      card.addEventListener('pointerleave', function(){
+        gsap.to(card, { rotateX: 0, rotateY: 0, y: 0, duration: .5, ease: 'power3.out' });
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
